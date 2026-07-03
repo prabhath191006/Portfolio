@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #0a0f1c;
+  --color-card: rgba(17, 25, 40, 0.75);
+  --color-cardBorder: rgba(255, 255, 255, 0.125);
+  --color-primary: #3b82f6;
+  --color-secondary: #8b5cf6;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-slate-50 antialiased font-sans;
+  }
+  
+  ::selection {
+    @apply bg-primary/30;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    @apply bg-card backdrop-blur-xl border border-cardBorder shadow-2xl;
+  }
+  
+  .glass-nav {
+    background-color: rgba(10, 15, 28, 0.7);
+    @apply backdrop-blur-md border-b border-white/5;
+  }
+}
+
+.text-gradient {
+  background: linear-gradient(to right, #3b82f6, #8b5cf6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
